@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fashion Sale - Children's Collection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar for horizontal carousels */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Custom styles */
+    .shadow-card {
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    /* Rating stars */
+    .star {
+      color: #fbbf24;
+    }
+    /* Notification badge */
+    .notify-badge {
+      content: "";
+      display: inline-block;
+      width: 0.75rem;
+      height: 0.75rem;
+      background-color: #ef4444;
+      border-radius: 9999px;
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      border: 2px solid white;
+    }
+    /* Scroll buttons style */
+    .scroll-btn {
+      background-color: white;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      border-radius: 0.375rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .scroll-btn:hover {
+      background-color: #ef4444;
+      color: white;
+      border-color: #ef4444;
+    }
+    /* Badge circular text highlight in hero */
+    .circle-border {
+      border-radius: 50%;
+      border: 6px solid #fbbf24; /* yellow */
+      width: 130px;
+      height: 130px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans select-none">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-3">
+          <div class="text-yellow-400 text-xl font-extrabold italic tracking-tight">Marta</div>
+          <ul class="hidden md:flex space-x-6 text-sm font-medium text-gray-700">
+            <li><a href="#" class="hover:text-yellow-400 transition">Home</a></li>
+            <li><a href="#" class="hover:text-yellow-400 transition">Categories</a></li>
+            <li><a href="#" class="hover:text-yellow-400 transition">Contact</a></li>
+            <li><a href="#" class="hover:text-yellow-400 transition">About</a></li>
+          </ul>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button aria-label="Search" class="text-gray-600 hover:text-yellow-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0a7 7 0 1110.1-10.1l-10.1 10.1z" />
+            </svg>
+          </button>
+          <button aria-label="User Account" class="text-gray-600 hover:text-yellow-400 transition relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A4 4 0 0111 20h2a4 4 0 015.879-2.196M15 11a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </button>
+          <a href="cart.html" class="text-gray-600 hover:text-yellow-400 transition relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.2 6M17 13l1.2 6M6 19a2 2 0 104 0m6 0a2 2 0 104 0" />
+            </svg>
+            <span class="absolute top-0 right-0 -mt-1 -mr-2 bg-red-600 text-white text-xs font-semibold px-1.5 rounded-full">3</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto mt-6 px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6 items-center bg-gray-900 rounded-lg p-6 shadow-lg overflow-hidden">
+    <div class="md:col-span-2 text-white">
+      <h2 class="text-3xl font-extrabold mb-3">Fashion sale<br />for Children's</h2>
+      <p class="mb-5 text-gray-400">Check out all the items from your kid's favorite brand.</p>
+      <button class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 rounded-md py-2 px-5 font-semibold transition">Shop Now</button>
+    </div>
+    <div class="relative flex justify-center">
+      <div class="circle-border p-1 bg-transparent">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0486c525-b6bb-429f-9784-de5054083b60.png" alt="Young child fashion model wearing trendy pastel outfit and a stylish hat on a round yellow background" class="rounded-full object-cover object-center w-32 h-32" />
+      </div>
+      <div class="absolute -top-2 -left-3 bg-yellow-400 rounded-full px-2 py-0.5 text-xs font-bold text-gray-900">Sale</div>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="max-w-7xl mx-auto mt-8 px-4 sm:px-6 lg:px-8">
+    <h3 class="text-lg font-semibold mb-6 text-gray-700">Categories</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <!-- Category Cards -->
+      <div class="bg-white rounded-md shadow-card p-4 flex flex-col items-center cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/acb7b230-d37a-4af9-8daa-49a4d3efd8e1.png" alt="Category icon for Kids fashion clothing showing various children outfits" class="mb-3 object-contain h-16 w-full rounded-md" />
+        <div class="text-sm font-semibold text-gray-700 text-center">Kids</div>
+        <div class="text-xs text-gray-500 text-center">50+ Items</div>
+      </div>
+      <div class="bg-white rounded-md shadow-card p-4 flex flex-col items-center cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bd2b53c7-37d9-43f6-9c51-89fae68e0d7c.png" alt="Category icon for Boots showing trendy black boots on light background" class="mb-3 object-contain h-16 w-full rounded-md" />
+        <div class="text-sm font-semibold text-gray-700 text-center">Boots</div>
+        <div class="text-xs text-gray-500 text-center">34+ Items</div>
+      </div>
+      <div class="bg-white rounded-md shadow-card p-4 flex flex-col items-center cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/55faf88a-591d-4c66-8763-64447cf50593.png" alt="Category icon for Watches showing white smart watch with modern design isolated on white background" class="mb-3 object-contain h-16 w-full rounded-md" />
+        <div class="text-sm font-semibold text-gray-700 text-center">Watch</div>
+        <div class="text-xs text-gray-500 text-center">12+ Items</div>
+      </div>
+      <div class="bg-white rounded-md shadow-card p-4 flex flex-col items-center cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/caf15426-b01a-4cf2-a73d-dccc6f67a2c7.png" alt="Category icon for T-Shirts showing casual t-shirt clothing in neutral colors" class="mb-3 object-contain h-16 w-full rounded-md" />
+        <div class="text-sm font-semibold text-gray-700 text-center">T-Shirts</div>
+        <div class="text-xs text-gray-500 text-center">45+ Items</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-6">
+
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1addbb99-5e32-4365-84cb-4690791e79c3.png" alt="Plaid button up shirt displayed on plain white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Plaid Shirt</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★★☆</span><span class="text-gray-500">(130)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$24.99</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/becae30e-01d2-488a-9279-2722ef75cb6d.png" alt="Black stylish boots with modern look isolated on white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Black Boots</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★★★</span><span class="text-gray-500">(89)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$49.99</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a100145f-ec43-41ec-b6b0-f98deee07f35.png" alt="Casual t-shirt displayed on plain white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Casual T-Shirt</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★☆☆</span><span class="text-gray-500">(39)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$19.90</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ace7abd7-8311-4efa-b433-2405ceca42fb.png" alt="White smart watch isolated on white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Smart Watch</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★★☆</span><span class="text-gray-500">(59)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$129.00</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Features Section -->
+  <section class="max-w-7xl mx-auto mt-8 px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+    <div class="bg-white rounded-md shadow-card p-6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-10 w-10 text-yellow-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2l4 -4" /></svg>
+      <h4 class="font-semibold mb-1">Free Shipping</h4>
+      <p class="text-gray-600 text-sm">On all orders over $30</p>
+    </div>
+    <div class="bg-white rounded-md shadow-card p-6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-10 w-10 text-yellow-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M9 21V3m6 18V3" /></svg>
+      <h4 class="font-semibold mb-1">24/7 Support</h4>
+      <p class="text-gray-600 text-sm">Always here to help you</p>
+    </div>
+    <div class="bg-white rounded-md shadow-card p-6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-10 w-10 text-yellow-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m0-8v2m1 4h-2m6 8H7a2 2 0 01-2-2v-6a2 2 0 012-2h1l2.5-3 2.5 3h1a2 2 0 012 2v6a2 2 0 01-2 2z" /></svg>
+      <h4 class="font-semibold mb-1">Secure Payment</h4>
+      <p class="text-gray-600 text-sm">100% secure payment</p>
+    </div>
+  </section>
+
+  <!-- Fashion Collection Promo -->
+  <section class="max-w-7xl mx-auto mt-10 px-4 sm:px-6 lg:px-8 rounded-lg overflow-hidden grid md:grid-cols-2 bg-yellow-400 shadow-lg">
+    <div class="p-6 flex flex-col justify-center">
+      <h3 class="text-4xl font-extrabold text-gray-900 mb-3">Fashion Collection</h3>
+      <p class="text-gray-800 mb-5 leading-relaxed">Explore our new autumn fashion collection with trendy and comfortable styles for every occasion.</p>
+      <button class="w-max bg-gray-900 text-yellow-400 font-bold px-5 py-2 rounded hover:bg-gray-800 transition">Latest Trend</button>
+    </div>
+    <div class="relative flex items-center justify-center p-6">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fd5ef2f7-b0a3-4346-a709-5ac774e9c725.png" alt="Woman model in fashionable autumn outfit posing with red handbag on orange background with abstract shapes" class="rounded-lg object-cover w-full max-w-xs" />
+    </div>
+  </section>
+
+  <!-- New Arrivals Grid -->
+  <section class="max-w-7xl mx-auto mt-10 px-4 sm:px-6 lg:px-8 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-6">
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad638952-9728-4bd9-ad9e-c7b1bdafe887.png" alt="Basic plain white t-shirt displayed on plain white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Basic T-Shirt</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★★☆</span><span class="text-gray-500">(49)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$15.99</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b58f6b8f-0844-4030-abb6-6c347084e98c.png" alt="Brown overcoat hanging displayed on plain white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Brown Coat</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★★★</span><span class="text-gray-500">(75)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$89.99</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8ad28b54-c1ac-49fb-b689-518748fe15df.png" alt="Plaid button up shirt displayed on plain white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Plaid Shirt</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★★☆</span><span class="text-gray-500">(130)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$24.99</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+
+    <article class="bg-white rounded-md shadow-card p-4 flex flex-col">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8c228a04-8aa0-4083-b098-58f5f70d9e36.png" alt="Black stylish boots with modern look isolated on white background" class="w-full h-48 object-cover rounded-md mb-3" />
+      <h4 class="font-semibold text-gray-800 mb-1 truncate">Black Boots</h4>
+      <div class="flex items-center text-yellow-400 text-sm mb-1 space-x-1">
+        <span>★★★★★</span><span class="text-gray-500">(89)</span>
+      </div>
+      <div class="mt-auto flex justify-between items-center text-gray-700 font-semibold text-base">$49.99</div>
+      <div class="mt-3 flex space-x-2">
+        <a href="cart.html" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-2 px-4 rounded-md transition text-center">
+          Add to Cart
+        </a>
+        <a href="checkout.html" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md transition text-center">
+          Buy Now
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Testimonial Section -->
+  <section class="max-w-7xl mx-auto mt-12 px-4 sm:px-6 lg:px-8 bg-gray-100 rounded-lg py-10 text-center shadow-lg">
+    <div class="max-w-3xl mx-auto">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8363e55a-168c-4600-aebe-988a8799e715.png" alt="Photo portrait of a content smiling user with light background" class="inline-block rounded-full mb-4" />
+      <blockquote class="text-lg italic text-gray-800">"Best shopping experience! The quality and style of the clothes exceeded my expectations. Highly recommend for children's fashion!"</blockquote>
+      <footer class="mt-6 text-yellow-400 font-bold">- Samantha Lee</footer>
+    </div>
+  </section>
+
+  <!-- Blog/News Section -->
+  <section class="max-w-7xl mx-auto mt-12 px-4 sm:px-6 lg:px-8">
+    <h3 class="text-lg font-semibold mb-6 text-gray-700">Our Blog</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="bg-white rounded-md shadow-card overflow-hidden cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/92dc343e-bce7-4554-97de-221449555a18.png" alt="Close-up photo of hands sewing new fashion clothes with sewing machine" class="w-full h-44 object-cover" />
+        <div class="p-4">
+          <h4 class="font-semibold mb-1 text-gray-800">The Art of Tailoring</h4>
+          <p class="text-sm text-gray-600">Discover how tailoring can upgrade your wardrobe with custom fits and styles.</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-md shadow-card overflow-hidden cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2cbd59ce-1228-4762-825a-f4d90c93c450.png" alt="Flat lay of digital marketing strategy with laptop and notes on wooden table" class="w-full h-44 object-cover" />
+        <div class="p-4">
+          <h4 class="font-semibold mb-1 text-gray-800">Trends in Online Shopping</h4>
+          <p class="text-sm text-gray-600">Up-to-date insights on the growing e-commerce trends and digital buying habits.</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-md shadow-card overflow-hidden cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b205a8fe-42c0-4f67-997b-fb55fb73ba71.png" alt="Artistic photo of a crowded city street fashion with diverse people wearing colorful clothes" class="w-full h-44 object-cover" />
+        <div class="p-4">
+          <h4 class="font-semibold mb-1 text-gray-800">Street Fashion Styles</h4>
+          <p class="text-sm text-gray-600">Get inspired by the latest street fashion trends around the world.</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-md shadow-card overflow-hidden cursor-pointer hover:shadow-lg transition">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/244eca34-72ea-4e5c-af40-5774194d8625.png" alt="Stylish woman with shopping bags walking down a curated fashion district" class="w-full h-44 object-cover" />
+        <div class="p-4">
+          <h4 class="font-semibold mb-1 text-gray-800">Fashion Districts to Explore</h4>
+          <p class="text-sm text-gray-600">Explore the must-visit fashion districts and boutiques in leading cities.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 mt-16 text-gray-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h4 class="text-yellow-400 font-bold text-lg mb-4">Marta</h4>
+        <p class="text-sm max-w-xs leading-relaxed">Your one-stop shop for the latest and greatest in children's fashion. We provide quality, style, and happiness.</p>
+        <form class="mt-6 flex max-w-xs">
+          <input type="email" placeholder="Your email" aria-label="Subscribe email" class="rounded-l-md border-0 py-2 px-3 text-gray-900 outline-none focus:ring-2 focus:ring-yellow-400" />
+          <button class="bg-yellow-400 rounded-r-md px-4 font-bold hover:bg-yellow-500 transition" aria-label="Subscribe newsletter">Subscribe</button>
+        </form>
+      </div>
+      <div class="text-sm space-y-3">
+        <h5 class="font-semibold text-yellow-400 mb-3">Shop</h5>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-yellow-400 transition">New Arrivals</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition">Best Sellers</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition">Gift Cards</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition">Clearance</a></li>
+        </ul>
+      </div>
+      <div class="text-sm space-y-3">
+        <h5 class="font-semibold text-yellow-400 mb-3">Support</h5>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-yellow-400 transition">Contact Us</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition">FAQs</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition">Shipping</a></li>
+          <li><a href="#" class="hover:text-yellow-400 transition">Returns</a></li>
+        </ul>
+      </div>
+      <div class="text-sm space-y-3">
+        <h5 class="font-semibold text-yellow-400 mb-3">Follow Us</h5>
+        <div class="flex space-x-3">
+          <a href="#" aria-label="Facebook" class="hover:text-yellow-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="h-6 w-6" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12a10 10 0 007.32 9.69v-6.85H6.18v-2.84h3.14v-2.18c0-3.1 1.87-4.8 4.72-4.8 1.37 0 2.8.25 2.8.25v3.1h-1.59c-1.57 0-2.06.98-2.06 2v2.23h3.5l-.56 2.84h-2.93v6.85A10 10 0 0022 12z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter" class="hover:text-yellow-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="h-6 w-6" viewBox="0 0 24 24"><path d="M23 3a10.86 10.86 0 01-3.14.86 5.48 5.48 0 002.4-3.04 10.9 10.9 0 01-3.47 1.33 5.45 5.45 0 00-9.3 4.97 15.44 15.44 0 01-11.2-5.69 5.43 5.43 0 001.69 7.26 5.38 5.38 0 01-2.47-.68v.07a5.44 5.44 0 004.37 5.33 5.48 5.48 0 01-2.46.09 5.44 5.44 0 005.07 3.78A10.9 10.9 0 010 19.54a15.36 15.36 0 008.3 2.43c9.96 0 15.42-8.25 15.42-15.41 0-.23 0-.47-.02-.7A11.03 11.03 0 0023 3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="hover:text-yellow-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="h-6 w-6" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm6.25 2h-4a4 4 0 00-4 4v4a4 4 0 004 4h4a4 4 0 004-4v-4a4 4 0 00-4-4zm-2 3a3 3 0 110 6 3 3 0 010-6zm6.5-.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-yellow-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="h-6 w-6" viewBox="0 0 24 24"><path d="M6.94 6.94a2.03 2.03 0 10-4.06 0 2.03 2.03 0 004.06 0zM5 9.5H0V24h5V9.5zm7 0h-5v14.5h5v-8a3 3 0 016 0v8h5v-9.96c0-4.31-6-4.15-6 0V24z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 pt-6 max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-gray-500 select-text">
+      © 2024 Marta Fashion Store. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
+
