@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Cart - Marta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .shadow-card {
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-4">
+          <!-- Home Button -->
+          <a href="Marta%20.html" class="text-yellow-400 hover:text-yellow-500 transition p-2 rounded-md bg-yellow-50">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </a>
+          <div class="text-yellow-400 text-3xl font-extrabold italic tracking-tight">Marta</div>
+          <ul class="hidden md:flex space-x-6 text-sm font-medium text-gray-700">
+            <li><a href="#" class="hover:text-yellow-400 transition">Categories</a></li>
+            <li><a href="#" class="hover:text-yellow-400 transition">Contact</a></li>
+            <li><a href="#" class="hover:text-yellow-400 transition">About</a></li>
+          </ul>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="cart.html" class="text-gray-600 hover:text-yellow-400 transition relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.2 6M17 13l1.2 6M6 19a2 2 0 104 0m6 0a2 2 0 104 0"/>
+            </svg>
+            <span class="absolute top-0 right-0 -mt-1 -mr-2 bg-red-600 text-white text-xs font-semibold px-1.5 rounded-full">3</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Content -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl font-bold mb-8">Your Shopping Cart</h1>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Cart Items -->
+      <div class="md:col-span-2 space-y-4">
+        <!-- Item 1 -->
+        <div class="bg-white rounded-lg shadow-card p-6 flex items-center space-x-4">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1addbb99-5e32-4365-84cb-4690791e79c3.png" alt="Plaid Shirt" class="w-20 h-20 object-cover rounded-md">
+          <div class="flex-1">
+            <h3 class="font-semibold">Plaid Shirt</h3>
+            <p class="text-gray-600">Size: M</p>
+            <p class="text-yellow-400 font-bold">$24.99</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="px-3 py-1 border rounded">1</span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="bg-white rounded-lg shadow-card p-6 flex items-center space-x-4">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/becae30e-01d2-488a-9279-2722ef75cb6d.png" alt="Black Boots" class="w-20 h-20 object-cover rounded-md">
+          <div class="flex-1">
+            <h3 class="font-semibold">Black Boots</h3>
+            <p class="text-gray-600">Size: 8</p>
+            <p class="text-yellow-400 font-bold">$49.99</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="px-3 py-1 border rounded">1</span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="bg-white rounded-lg shadow-card p-6 flex items-center space-x-4">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a100145f-ec43-41ec-b6b0-f98deee07f35.png" alt="Casual T-Shirt" class="w-20 h-20 object-cover rounded-md">
+          <div class="flex-1">
+            <h3 class="font-semibold">Casual T-Shirt</h3>
+            <p class="text-gray-600">Size: L</p>
+            <p class="text-yellow-400 font-bold">$19.90</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="px-3 py-1 border rounded">1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="bg-white rounded-lg shadow-card p-6 h-fit">
+        <h2 class="text-xl font-bold mb-4">Order Summary</h2>
+        
+        <div class="space-y-2 mb-4">
+          <div class="flex justify-between">
+            <span>Subtotal</span>
+            <span>$94.88</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="flex justify-between text-lg font-bold mt-4 pt-4 border-t">
+            <span>Total</span>
+            <span>$94.88</span>
+          </div>
+        </div>
+
+        <a href="checkout.html" class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-3 px-6 rounded-md transition block text-center">
+          Proceed to Checkout
+        </a>
+        
+        <a href="Marta%20.html" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-md transition block text-center mt-3">
+          Continue Shopping
+        </a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
